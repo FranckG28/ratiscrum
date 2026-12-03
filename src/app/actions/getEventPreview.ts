@@ -1,10 +1,11 @@
+import { defaultLocale, Locale } from "@/i18n/config";
 import { EventPreview } from "@/models/event-preview";
 import { notFound } from "next/navigation";
 import { eventsPath } from "../config";
 import { fileExists } from "./files";
 import parseMdx from "./parseMdx";
 
-export default async function getEventPreview(slug: string): Promise<{
+export default async function getEventPreview(slug: string, locale: Locale): Promise<{
     event: EventPreview;
     mdx: any;
 }> {
@@ -15,11 +16,18 @@ export default async function getEventPreview(slug: string): Promise<{
         return notFound();
     }
 
-    const mdxSource = await parseMdx(path);
+    const original = await parseMdx(path);
 
-    if (!mdxSource) {
-        throw new Error(`Invalid MDX source for article: ${slug}. Folder name & mdx file name must be the same.`);
-    }
+    // A translation holds the text only: its frontmatter overrides the French one.
+    const translationPath = `${eventsPath}${locale}/${slug}.mdx`;
+    const translation = locale !== defaultLocale && await fileExists(translationPath)
+        ? await parseMdx(translationPath)
+        : original;
+
+    const mdxSource = {
+        ...translation,
+        frontmatter: { ...original.frontmatter, ...translation.frontmatter },
+    };
 
     const time = Date.parse(mdxSource.frontmatter.date as string);
 
