@@ -11,6 +11,7 @@ export interface Event extends EventPreview {
     eventLink: string;
     sourceLink: string;
     videoId: string;
+    inProgress?: boolean;
     members: Member[];
     rewards: Reward[];
     galleryImages: string[];

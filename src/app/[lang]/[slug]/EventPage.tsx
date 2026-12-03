@@ -1,3 +1,4 @@
+import Badge from "@/components/badge";
 import Button from "@/components/button";
 import Content from "@/components/content";
 import Gallery from "@/components/gallery";
@@ -5,34 +6,48 @@ import ImageSlider from "@/components/image-slider";
 import MemberComponent from "@/components/member";
 import RewardComponent from "@/components/reward";
 import YouTube from "@/components/youtube";
+import { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { Event } from "@/models/event";
 import { ExternalLink, Medal, LinkIcon, Code2 } from "lucide-react";
-import { capitalize, displayDate, prettifyUrl } from "../utils";
+import { capitalize, displayDate, prettifyUrl } from "../../utils";
 
 export default function EventPage({
   article,
   mdx,
+  locale,
 }: {
   article: Event;
   mdx: any;
+  locale: Locale;
 }): JSX.Element {
+  const t = getDictionary(locale);
+
   return (
     <div className="flex flex-col gap-6">
+      <aside className="rounded-lg border border-slate-500/50 p-5">
+        <p className="text-slate-800 dark:text-slate-200 font-medium">
+          {t.aboutTitle}
+        </p>
+        <p className="text-slate-600 dark:text-slate-400">{t.about}</p>
+      </aside>
+
       {article.videoId && <YouTube videoId={article.videoId} />}
 
       <section className="flex max-xl:flex-col lg:justify-between my-1 gap-2">
         <div className="max-lg:flex max-lg:flex-col max-lg:gap-3">
+          {article.inProgress && <Badge>{t.inProgress}</Badge>}
           <h1 className="text-4xl lg:text-5xl text-slate-800 dark:text-white font-semibold tracking-tighter lg:leading-snug">
             {article.name}
           </h1>
           <p className="text-slate-800 dark:text-slate-300 inline-flex gap-4 max-lg:leading-5">
-            {capitalize(displayDate(article.date))}, {article.location}
+            {capitalize(displayDate(article.date, locale))}, {article.location}
           </p>
         </div>
         <div className="flex items-center gap-4 py-3 flex-wrap">
           {article.projectLink && (
             <Button style="primary" href={article.projectLink}>
-              Voir notre projet
+              {t.seeProject}
               <ExternalLink size={22} />
             </Button>
           )}
@@ -42,7 +57,7 @@ export default function EventPage({
               href={article.eventLink}
               className="px-4 xl:order-first"
             >
-              Site de l&apos;évènement
+              {t.eventSite}
             </Button>
           )}
         </div>
@@ -52,13 +67,14 @@ export default function EventPage({
         <section className="flex rounded-lg flex-col border border-slate-500/50 gap-3 p-5">
           <p className="text-slate-800 dark:text-slate-300 flex gap-2 font-medium items-center">
             <Medal size={20} />
-            Résultats
+            {t.results}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
             {article.rewards.map((reward, index) => (
               <RewardComponent
                 key={index}
                 rank={reward.rank}
+                rankLabel={t.ranks[reward.rank - 1]}
                 title={reward.title}
                 description={reward.description}
               ></RewardComponent>
@@ -69,7 +85,7 @@ export default function EventPage({
 
       <section className="">
         <h3 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
-          Notre projet
+          {t.ourProject}
         </h3>
         <div className="flex max-xl:flex-col gap-8 xl:gap-16">
           <div className="xl:w-2/3 gap-8 flex flex-col">
@@ -95,7 +111,7 @@ export default function EventPage({
             {article.technologies.length > 0 && (
               <div>
                 <h4 className="text-lg font-semibold text-slate-800 dark:text-slate-200 tracking-tight">
-                  Technologies utilisés
+                  {t.technologies}
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400">
                   {article.technologies}
@@ -114,7 +130,7 @@ export default function EventPage({
       {article.members?.length > 0 && (
         <section>
           <h3 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
-            L&apos;équipe
+            {t.team}
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 gap-y-4 my-4">
             {article.members.map((member, index) => (
@@ -127,7 +143,7 @@ export default function EventPage({
       {article.galleryImages?.length > 0 && (
         <section className="flex flex-col gap-2">
           <h3 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
-            Album photo
+            {t.gallery}
           </h3>
           <Gallery images={article.galleryImages} />
         </section>

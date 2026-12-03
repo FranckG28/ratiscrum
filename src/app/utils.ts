@@ -1,5 +1,7 @@
-export const displayDate = (date: Date, displayWeekday = false): string => {
-    return date.toLocaleDateString("fr-FR", {
+export const displayDate = (date: Date, locale: string, displayWeekday = false): string => {
+    return date.toLocaleDateString(locale, {
+        // Event dates are plain days, parsed as UTC midnight.
+        timeZone: "UTC",
         ...(displayWeekday && { weekday: 'long' }),
         year: 'numeric',
         month: 'long',
