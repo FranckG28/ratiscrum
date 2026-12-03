@@ -1,5 +1,4 @@
 import Sidebar from "@/app/sidebar";
-import LanguageSwitcher from "@/components/language-switcher";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
@@ -92,7 +91,6 @@ export default async function RootLayout({
 
         <main className="flex-1 overflow-x-hidden">
           <div className="mx-auto max-w-6xl py-8 px-8 max-lg:pt-20">
-            <LanguageSwitcher locale={params.lang} />
             {children}
           </div>
 

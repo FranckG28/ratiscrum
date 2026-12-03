@@ -25,12 +25,7 @@ export default function EventPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <aside className="rounded-lg border border-slate-500/50 p-5">
-        <p className="text-slate-800 dark:text-slate-200 font-medium">
-          {t.aboutTitle}
-        </p>
-        <p className="text-slate-600 dark:text-slate-400">{t.about}</p>
-      </aside>
+      <p className="text-sm text-slate-600 dark:text-slate-400">{t.about}</p>
 
       {article.videoId && <YouTube videoId={article.videoId} />}
 

@@ -12,6 +12,7 @@ import { useBoolean } from "@/hooks/use-boolean";
 import { EventPreview } from "@/models/event-preview";
 import { capitalize, displayDate } from "./utils";
 import Badge from "@/components/badge";
+import LanguageSwitcher from "@/components/language-switcher";
 import { Locale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -54,6 +55,9 @@ export default function Sidebar({
         <Link href={localePath(locale)} onClick={setFalse}>
           <RatiscrumLogo size="md" />
         </Link>
+        <div className="ml-auto pr-3 lg:hidden">
+          <LanguageSwitcher locale={locale} />
+        </div>
       </div>
 
       <nav
@@ -69,9 +73,12 @@ export default function Sidebar({
       >
         <div className="flex items-center justify-between flex-col">
           <div className="fixed flex flex-col gap-3 p-5 w-72">
-            <Link className="w-48 max-lg:hidden" href={localePath(locale)}>
-              <RatiscrumLogo />
-            </Link>
+            <div className="flex items-center justify-between max-lg:hidden">
+              <Link className="w-48" href={localePath(locale)}>
+                <RatiscrumLogo />
+              </Link>
+              <LanguageSwitcher locale={locale} />
+            </div>
             <div className="flex-1 flex-col gap-2">
               {events.map((item, index) => (
                 <NavItemComponent

@@ -3,10 +3,9 @@ import { Locale } from "./config";
 const fr = {
   description: "Les rats ne font pas des chats",
   ogLocale: "fr_FR",
-  aboutTitle: "Qui sommes-nous ?",
   about:
-    "Ratiscrum est notre équipe pour la Nuit de l'info, un défi national où des équipes étudiantes ont une seule nuit pour concevoir et mettre en ligne un projet web, sur un sujet dévoilé au lancement. Chaque page raconte une édition : le sujet, notre réponse et l'équipe.",
-  inProgress: "Page en cours : cette édition se déroule en ce moment",
+    "Ratiscrum, c'est notre équipe pour la Nuit de l'info : un concours français où l'on a une nuit pour créer un projet web sur un sujet imposé.",
+  inProgress: "En cours",
   seeProject: "Voir notre projet",
   eventSite: "Site de l'évènement",
   results: "Résultats",
@@ -26,10 +25,9 @@ export type Dictionary = typeof fr;
 const en: Dictionary = {
   description: "Rats don't give birth to cats",
   ogLocale: "en_GB",
-  aboutTitle: "Who are we?",
   about:
-    "Ratiscrum is our team for the Nuit de l'info, a French national challenge where student teams have a single night to design and ship a web project on a subject revealed at kick-off. Each page tells one edition: the subject, our answer and the team.",
-  inProgress: "Work in progress: this edition is happening right now",
+    "Ratiscrum is our team for the Nuit de l'info, a French contest: one night to build a web project on a given subject.",
+  inProgress: "Work in progress",
   seeProject: "See our project",
   eventSite: "Event website",
   results: "Results",
@@ -48,10 +46,9 @@ const en: Dictionary = {
 const de: Dictionary = {
   description: "Ratten bekommen keine Katzen",
   ogLocale: "de_DE",
-  aboutTitle: "Wer sind wir?",
   about:
-    "Ratiscrum ist unser Team für die Nuit de l'info, einen landesweiten Wettbewerb in Frankreich: Studierendenteams haben eine einzige Nacht, um ein Webprojekt zu einem Thema zu entwerfen und zu veröffentlichen, das erst beim Start bekannt gegeben wird. Jede Seite erzählt eine Ausgabe: das Thema, unsere Antwort und das Team.",
-  inProgress: "Seite in Arbeit: Diese Ausgabe läuft gerade",
+    "Ratiscrum ist unser Team für die Nuit de l'info, einen französischen Wettbewerb: eine Nacht, um ein Webprojekt zu einem vorgegebenen Thema zu bauen.",
+  inProgress: "In Arbeit",
   seeProject: "Unser Projekt ansehen",
   eventSite: "Website der Veranstaltung",
   results: "Ergebnisse",
@@ -69,10 +66,9 @@ const de: Dictionary = {
 const it: Dictionary = {
   description: "I topi non fanno i gatti",
   ogLocale: "it_IT",
-  aboutTitle: "Chi siamo?",
   about:
-    "Ratiscrum è la nostra squadra per la Nuit de l'info, una sfida nazionale francese in cui squadre di studenti hanno una sola notte per progettare e pubblicare un progetto web, su un tema svelato al via. Ogni pagina racconta un'edizione: il tema, la nostra risposta e la squadra.",
-  inProgress: "Pagina in corso: questa edizione si sta svolgendo ora",
+    "Ratiscrum è la nostra squadra per la Nuit de l'info, un concorso francese: una notte per creare un progetto web su un tema assegnato.",
+  inProgress: "In corso",
   seeProject: "Guarda il nostro progetto",
   eventSite: "Sito dell'evento",
   results: "Risultati",

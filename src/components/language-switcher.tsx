@@ -1,33 +1,48 @@
 "use client";
 
 import { useSelectedLayoutSegment } from "next/navigation";
-import { Locale, localePath, locales } from "@/i18n/config";
+import RatFlag from "@/components/rat-flag";
+import { Locale, localeCookie, localePath, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+
+const names: Record<Locale, string> = {
+  fr: "Français",
+  en: "English",
+  de: "Deutsch",
+  it: "Italiano",
+};
 
 export default function LanguageSwitcher({ locale }: { locale: Locale }) {
   const segment = useSelectedLayoutSegment();
 
   return (
-    <nav
-      aria-label={getDictionary(locale).language}
-      className="flex justify-end gap-1 mb-4"
-    >
-      {locales.map((item) => (
-        // A plain anchor reloads the document, so <html lang> follows.
-        <a
-          key={item}
-          href={localePath(item, segment)}
-          hrefLang={item}
-          aria-current={item === locale ? "page" : undefined}
-          className={`rounded-lg px-3 py-1 text-sm font-medium uppercase transition ${
-            item === locale
-              ? "bg-indigo-500 text-white"
-              : "text-slate-600 dark:text-slate-400 hover:bg-slate-500/20"
-          }`}
-        >
-          {item}
-        </a>
-      ))}
-    </nav>
+    <details className="relative">
+      <summary
+        aria-label={`${getDictionary(locale).language} : ${names[locale]}`}
+        className="list-none [&::-webkit-details-marker]:hidden cursor-pointer rounded-lg p-1 hover:bg-slate-500/20"
+      >
+        <RatFlag locale={locale} />
+      </summary>
+      <ul className="absolute right-0 top-full z-10 mt-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-1 shadow-xl">
+        {locales.map((item) => (
+          <li key={item}>
+            {/* A plain anchor reloads the document, so <html lang> follows. */}
+            <a
+              href={localePath(item, segment)}
+              hrefLang={item}
+              lang={item}
+              aria-current={item === locale ? "true" : undefined}
+              onClick={() => {
+                document.cookie = `${localeCookie}=${item}; path=/; max-age=31536000; samesite=lax`;
+              }}
+              className="flex items-center gap-2 rounded-md px-2 py-1 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-500/20 aria-[current]:font-semibold"
+            >
+              <RatFlag locale={item} />
+              {names[item]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

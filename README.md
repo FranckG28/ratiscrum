@@ -43,6 +43,10 @@ You can compress medias efficiently with [Squoosh](https://squoosh.app/).
 The metadatas are generated automatically from the event content. However, you can set your own OG image (800x600px) by adding a `og.jpg` file in `public/events/<slug>/`.
 
 
+### Translations
+
+French is the reference. `content/events/<lang>/<slug>.mdx` (`en`, `de`, `it`) holds the translated text of an event; its frontmatter overrides the French one, so give it only what changes (`excerpt`, `members` roles, `rewards`). Interface strings are in `src/i18n/dictionaries.ts`.
+
 ### Members
 
 Members are located in `content/members`. Each member has his own .mdx file.
