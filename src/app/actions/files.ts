@@ -47,6 +47,10 @@ export async function imagesInFolder(folderPath: string): Promise<string[]> {
 
     const images: string[] = [];
 
+    if (!await fileExists(folderPath)) {
+        return images;
+    }
+
     const dirContent = await fs.readdir(path.join(process.cwd(), folderPath));
 
     for (const file of dirContent) {
