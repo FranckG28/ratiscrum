@@ -1,5 +1,5 @@
-import AppIcon from "@/components/app-icon";
 import Badge from "@/components/badge";
+import ProjectName from "@/components/project-name";
 import RewardComponent from "@/components/reward";
 import { Locale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -10,25 +10,6 @@ import Link from "next/link";
 
 const focusRing =
   "rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400";
-
-function ProjectName({ event }: { event: Event }) {
-  const { projectName, accent } = event;
-
-  return (
-    <span className="flex items-center gap-3">
-      <AppIcon event={event} className="h-12 w-12" />
-      <span>
-        {accent && projectName.startsWith("Rati") ? (
-          <>
-            Rati<span style={{ color: accent }}>{projectName.slice(4)}</span>
-          </>
-        ) : (
-          projectName
-        )}
-      </span>
-    </span>
-  );
-}
 
 export default function TimelineEntry({
   event,

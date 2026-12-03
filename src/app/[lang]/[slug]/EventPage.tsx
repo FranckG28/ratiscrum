@@ -4,6 +4,7 @@ import Content from "@/components/content";
 import Gallery from "@/components/gallery";
 import ImageSlider from "@/components/image-slider";
 import MemberComponent from "@/components/member";
+import ProjectName from "@/components/project-name";
 import RewardComponent from "@/components/reward";
 import YouTube from "@/components/youtube";
 import { Locale } from "@/i18n/config";
@@ -25,7 +26,6 @@ export default function EventPage({
 
   return (
     <div className="flex flex-col gap-6">
-
       {article.videoId && <YouTube videoId={article.videoId} />}
 
       <section className="flex max-xl:flex-col lg:justify-between my-1 gap-2">
@@ -34,6 +34,9 @@ export default function EventPage({
           <h1 className="text-4xl lg:text-5xl text-slate-800 dark:text-white font-semibold tracking-tighter lg:leading-snug">
             {article.name}
           </h1>
+          <p className="text-2xl font-semibold tracking-tight text-slate-800 dark:text-white lg:my-2">
+            <ProjectName event={article} />
+          </p>
           <p className="text-slate-800 dark:text-slate-300 inline-flex gap-4 max-lg:leading-5">
             {capitalize(displayDate(article.date, locale))}, {article.location}
           </p>
