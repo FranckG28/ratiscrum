@@ -6,6 +6,7 @@ const nextConfig = {
     async rewrites() {
         // French URLs have no prefix. A segment with a dot is a file, not a page.
         return [
+            { source: '/', destination: '/fr' },
             { source: '/:slug((?!(?:fr|en|de|it)$)[^./]+)', destination: '/fr/:slug' },
         ];
     },

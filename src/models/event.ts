@@ -12,6 +12,13 @@ export interface Event extends EventPreview {
     sourceLink: string;
     videoId: string;
     inProgress?: boolean;
+    projectName: string;
+    logo?: string;
+    logoBackground?: string;
+    accent?: string;
+    color: string;
+    emblem?: string;
+    teams?: number;
     members: Member[];
     rewards: Reward[];
     galleryImages: string[];

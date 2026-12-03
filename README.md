@@ -47,6 +47,10 @@ The metadatas are generated automatically from the event content. However, you c
 
 French is the reference. `content/events/<lang>/<slug>.mdx` (`en`, `de`, `it`) holds the translated text of an event; its frontmatter overrides the French one, so give it only what changes (`excerpt`, `members` roles, `rewards`). Interface strings are in `src/i18n/dictionaries.ts`.
 
+### Homepage
+
+The homepage is a timeline built from the events' frontmatter. Each event gives `projectName`, and optionally `logo` (the app's icon, a path under `public/`), `logoBackground` (a tile color for an icon cut out on transparency) and `accent`, the color of what follows "Rati" in the name. `teams` is the number of teams at the start of the national subject. At the top of the page, each edition's column shows the national subject's rank first, then the company challenges, and its `emblem` (the team's rat drawn for that year's theme) on its `color`. The screenshot of the timeline below is the first image of `public/events/<year>/project/`.
+
 ### Members
 
 Members are located in `content/members`. Each member has his own .mdx file.

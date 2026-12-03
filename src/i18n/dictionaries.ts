@@ -18,6 +18,18 @@ const fr = {
   notFound: "Le petit rat vert n'a pas trouvé la page que vous cherchiez ...",
   backHome: "Retour à l'accueil",
   language: "Langue",
+  home: "Accueil",
+  tagline: "L'équipe qui gagne.",
+  rankSuffixes: ["re", "e", "e"],
+  timeline: "La chronologie",
+  atNationalSubject: "au sujet national",
+  teamsAtStart: (count: number) => `${count} équipes au départ`,
+  companyChallenges: "Défis d'entreprise",
+  inCompanyChallenge: "à un défi d'entreprise",
+  rules:
+    "Chaque année, un sujet national est donné à toutes les équipes, et des entreprises proposent en plus des défis auxquels on s'inscrit.",
+  tryIt: "Essayer",
+  edition: (year: string) => `L'édition ${year}`,
 };
 
 export type Dictionary = typeof fr;
@@ -41,6 +53,18 @@ const en: Dictionary = {
     "The little green rat could not find the page you were looking for...",
   backHome: "Back to home",
   language: "Language",
+  home: "Home",
+  tagline: "The team that wins.",
+  rankSuffixes: ["st", "nd", "rd"],
+  timeline: "Timeline",
+  atNationalSubject: "in the national subject",
+  teamsAtStart: (count) => `${count} teams at the start`,
+  companyChallenges: "Company challenges",
+  inCompanyChallenge: "in a company challenge",
+  rules:
+    "Each year, every team gets one national subject, and companies also set challenges that teams sign up for.",
+  tryIt: "Try it",
+  edition: (year) => `The ${year} edition`,
 };
 
 const de: Dictionary = {
@@ -61,6 +85,18 @@ const de: Dictionary = {
   notFound: "Die kleine grüne Ratte hat die gesuchte Seite nicht gefunden ...",
   backHome: "Zurück zur Startseite",
   language: "Sprache",
+  home: "Startseite",
+  tagline: "Das Team, das gewinnt.",
+  rankSuffixes: [".", ".", "."],
+  timeline: "Chronik",
+  atNationalSubject: "beim nationalen Thema",
+  teamsAtStart: (count) => `${count} Teams am Start`,
+  companyChallenges: "Firmen-Challenges",
+  inCompanyChallenge: "bei einer Firmen-Challenge",
+  rules:
+    "Jedes Jahr bekommen alle Teams ein nationales Thema, dazu kommen Challenges von Unternehmen, für die man sich anmeldet.",
+  tryIt: "Ausprobieren",
+  edition: (year) => `Ausgabe ${year}`,
 };
 
 const it: Dictionary = {
@@ -81,6 +117,18 @@ const it: Dictionary = {
   notFound: "Il topolino verde non ha trovato la pagina che cercavi...",
   backHome: "Torna alla home",
   language: "Lingua",
+  home: "Home",
+  tagline: "La squadra che vince.",
+  rankSuffixes: ["º", "º", "º"],
+  timeline: "La cronologia",
+  atNationalSubject: "nel tema nazionale",
+  teamsAtStart: (count) => `${count} squadre al via`,
+  companyChallenges: "Sfide aziendali",
+  inCompanyChallenge: "in una sfida aziendale",
+  rules:
+    "Ogni anno tutte le squadre ricevono un tema nazionale, e alcune aziende propongono anche delle sfide a cui ci si iscrive.",
+  tryIt: "Provalo",
+  edition: (year) => `L'edizione ${year}`,
 };
 
 const dictionaries: Record<Locale, Dictionary> = { fr, en, de, it };
