@@ -80,6 +80,11 @@ export default function Sidebar({
               <LanguageSwitcher locale={locale} />
             </div>
             <div className="flex-1 flex-col gap-2">
+              <NavItemComponent
+                title={t.home}
+                url={localePath(locale)}
+                isActive={segment === null}
+              />
               {events.map((item, index) => (
                 <NavItemComponent
                   title={item.name}

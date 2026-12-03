@@ -10,9 +10,11 @@ export default function NavItemComponent(props: NavItem) {
         : "hover:bg-slate-500/5 dark:hover:bg-slate-400/5"
         }`}
     >
-      <p className="text-slate-700 dark:text-slate-400 text-sm leading-3">
-        {props.subtitle}
-      </p>
+      {props.subtitle && (
+        <p className="text-slate-700 dark:text-slate-400 text-sm leading-3">
+          {props.subtitle}
+        </p>
+      )}
       <p className="text-black dark:text-white text-lg font-medium">
         {props.title}
       </p>

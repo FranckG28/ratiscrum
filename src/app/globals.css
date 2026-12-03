@@ -1,3 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* The homepage columns rise one after the other, oldest first. */
+@keyframes column-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(2rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .year-column {
+    animation: column-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}

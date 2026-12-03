@@ -25,7 +25,6 @@ export default function EventPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-sm text-slate-600 dark:text-slate-400">{t.about}</p>
 
       {article.videoId && <YouTube videoId={article.videoId} />}
 

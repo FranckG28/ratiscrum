@@ -7,7 +7,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const slugs = await getAllSlugs();
 
-    return slugs.flatMap((slug) => locales.map((locale) => ({
+    // The undefined slug is the homepage.
+    return [undefined, ...slugs].flatMap((slug) => locales.map((locale) => ({
         url: `${appUrl}${localePath(locale, slug)}`,
         lastModified: new Date(),
         changeFrequency: 'monthly' as const,
