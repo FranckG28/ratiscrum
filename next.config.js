@@ -6,7 +6,7 @@ const nextConfig = {
     experimental: {
         // The content readers build paths at run time, so tracing takes in the whole project.
         outputFileTracingExcludes: {
-            '*': ['.git/**', '.next/cache/**'],
+            '*': ['.pnpm-store/**', '.git/**', '.next/cache/**'],
         },
     },
 }
