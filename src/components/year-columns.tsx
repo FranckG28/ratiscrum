@@ -53,7 +53,7 @@ export default function YearColumns({
         return (
           <li
             key={event.slug}
-            className="year-column group flex w-60 shrink-0 snap-start flex-col gap-3 transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none xl:w-auto xl:min-w-0 xl:shrink xl:grow xl:basis-0 xl:focus-within:grow-[var(--widened)] xl:hover:grow-[var(--widened)]"
+            className="year-column flex w-60 shrink-0 snap-start flex-col gap-3 transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none xl:w-auto xl:min-w-0 xl:shrink xl:grow xl:basis-0 xl:focus-within:grow-[var(--widened)] xl:hover:grow-[var(--widened)]"
             style={{ animationDelay: `${index * 110}ms` }}
           >
             <div aria-hidden className="flex items-center gap-3">
@@ -168,7 +168,7 @@ export default function YearColumns({
                   <img
                     src={event.emblem}
                     alt=""
-                    className="absolute inset-0 h-full w-full object-contain transition duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
+                    className="year-column-mascot absolute inset-0 h-full w-full object-contain"
                   />
                 )}
               </div>
