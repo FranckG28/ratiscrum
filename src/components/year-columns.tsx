@@ -69,7 +69,7 @@ export default function YearColumns({
 
             <Link
               href={localePath(locale, event.slug)}
-              className={`relative flex h-[clamp(26rem,calc(100vh-19.5rem),40rem)] flex-col overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+              className={`year-column-card relative flex h-[clamp(26rem,calc(100vh-19.5rem),40rem)] flex-col overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                 event.inProgress
                   ? "border-2 border-dashed border-[#ffc861]/60"
                   : ""
