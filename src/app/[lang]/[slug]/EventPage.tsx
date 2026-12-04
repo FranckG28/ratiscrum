@@ -118,7 +118,11 @@ export default function EventPage({
           </div>
           <div className="flex flex-col xl:w-1/2">
             {article.projectImages?.length > 0 && (
-              <ImageSlider images={article.projectImages} />
+              <ImageSlider
+                images={article.projectImages}
+                title={t.ourProject}
+                labels={t.photoViewer}
+              />
             )}
           </div>
         </div>
@@ -142,7 +146,11 @@ export default function EventPage({
           <h3 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
             {t.gallery}
           </h3>
-          <Gallery images={article.galleryImages} />
+          <Gallery
+            images={article.galleryImages}
+            title={t.gallery}
+            labels={t.photoViewer}
+          />
         </section>
       )}
     </div>

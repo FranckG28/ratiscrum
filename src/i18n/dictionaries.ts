@@ -14,6 +14,11 @@ const fr = {
   technologies: "Technologies utilisées",
   team: "L'équipe",
   gallery: "Album photo",
+  photoViewer: {
+    close: "Fermer",
+    previous: "Photo précédente",
+    next: "Photo suivante",
+  },
   awards: (count: number) => `${count} prix`,
   notFound: "Le petit rat vert n'a pas trouvé la page que vous cherchiez ...",
   backHome: "Retour à l'accueil",
@@ -48,6 +53,11 @@ const en: Dictionary = {
   technologies: "Technologies used",
   team: "The team",
   gallery: "Photo album",
+  photoViewer: {
+    close: "Close",
+    previous: "Previous photo",
+    next: "Next photo",
+  },
   awards: (count) => `${count} ${count === 1 ? "award" : "awards"}`,
   notFound:
     "The little green rat could not find the page you were looking for...",
@@ -81,6 +91,11 @@ const de: Dictionary = {
   technologies: "Verwendete Technologien",
   team: "Das Team",
   gallery: "Fotoalbum",
+  photoViewer: {
+    close: "Schließen",
+    previous: "Vorheriges Foto",
+    next: "Nächstes Foto",
+  },
   awards: (count) => `${count} ${count === 1 ? "Preis" : "Preise"}`,
   notFound: "Die kleine grüne Ratte hat die gesuchte Seite nicht gefunden ...",
   backHome: "Zurück zur Startseite",
@@ -113,6 +128,11 @@ const it: Dictionary = {
   technologies: "Tecnologie utilizzate",
   team: "La squadra",
   gallery: "Album fotografico",
+  photoViewer: {
+    close: "Chiudi",
+    previous: "Foto precedente",
+    next: "Foto successiva",
+  },
   awards: (count) => `${count} ${count === 1 ? "premio" : "premi"}`,
   notFound: "Il topolino verde non ha trovato la pagina che cercavi...",
   backHome: "Torna alla home",
