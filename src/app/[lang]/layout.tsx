@@ -89,7 +89,9 @@ export default async function RootLayout({
       <body className="bg-slate-100 dark:bg-slate-900 transition-colors flex w-screen overflow-x-hidden min-h-screen">
         <Sidebar events={previews} locale={params.lang} />
 
-        <main className="flex-1 overflow-x-hidden">
+        {/* --gutter: from main's edge to the content column below (max-w-6xl,
+            px-8), for what runs out to main's edges. */}
+        <main className="flex-1 overflow-x-hidden [container-type:inline-size] [--gutter:calc((100cqw_-_min(100cqw,_72rem))_/_2_+_2rem)]">
           <div className="mx-auto max-w-6xl py-8 px-8 max-lg:pt-20">
             {children}
           </div>

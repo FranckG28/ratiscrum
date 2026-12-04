@@ -32,6 +32,8 @@ type ViewerProps = {
   title: string;
   labels: LightboxLabels;
   onClose: () => void;
+  // Called with each photo on show, so the page can keep its thumbnail in view.
+  onIndexChange?: (index: number) => void;
 };
 
 /** Full-screen photo viewer, open while `index` is set. */
@@ -95,7 +97,14 @@ function thumbnailOf(src: string) {
   return img;
 }
 
-function Viewer({ images, startIndex, title, labels, onClose }: ViewerProps) {
+function Viewer({
+  images,
+  startIndex,
+  title,
+  labels,
+  onClose,
+  onIndexChange,
+}: ViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const thumbsRef = useRef<HTMLDivElement>(null);
@@ -104,6 +113,8 @@ function Viewer({ images, startIndex, title, labels, onClose }: ViewerProps) {
   const closing = useRef(false);
   const panOrigin = useRef(0);
   const zoom = useRef<Zoom>({ x: 0, y: 0, scale: 1 });
+  // The link the photo lands on as the viewer closes: focus goes back there.
+  const landing = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);
   // 0 while the viewer is closed, 1 once open: drives the zoom and every fade.
@@ -167,7 +178,9 @@ function Viewer({ images, startIndex, title, labels, onClose }: ViewerProps) {
     settle();
     x.set(0);
     const current = stageRef.current?.querySelector<HTMLElement>("[data-current]");
-    zoom.current = zoomTo(current?.dataset.src ?? images[index]);
+    const src = current?.dataset.src ?? images[index];
+    zoom.current = zoomTo(src);
+    landing.current = thumbnailOf(src)?.closest("a") ?? null;
     animate(progress, 0, { ...closing, onComplete: onClose });
   };
 
@@ -218,11 +231,17 @@ function Viewer({ images, startIndex, title, labels, onClose }: ViewerProps) {
       opened.stop();
       root.style.overflow = overflow;
       dialog.close();
-      opener?.focus();
+      (landing.current ?? opener)?.focus();
     };
     // Runs once, when the viewer opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    onIndexChange?.(index);
+    // Reports a new photo, not a new callback.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index]);
 
   // The strip opens on the current thumbnail, then glides to the next ones.
   // Only the strip scrolls: scrollIntoView would also scroll its ancestors.
