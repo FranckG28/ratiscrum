@@ -1,16 +1,32 @@
 ---
 emblem: /events/2026/emblem.svg
 color: "#070b1a"
-projectName: Projet mystère
+projectName: Ratiscope
+accent: "#7ee8ff"
+projectLink: https://ratiscope.ratiscrum.fr
+logo: /events/2026/logo.svg
+logoBackground: "#070b1a"
 name: Nuit de l'info 2026
-excerpt: "Le projet de la 20ème édition reste secret pour le moment."
-tags: ["application web", "20ème édition"]
+excerpt: "Reliez les réussites d'aujourd'hui pour retrouver les inventions de 2046."
+tags:
+  [
+    "Ratiscope",
+    "jeu",
+    "musée",
+    "3D",
+    "futur",
+    "inventions",
+    "réussites",
+    "éducatif",
+    "accessibilité",
+    "application web",
+    "20ème édition"
+  ]
 rewards: []
-technologies: ""
+technologies: Vite, TypeScript, three.js.
 eventLink: https://www.nuitdelinfo.com/
 location: UFR Math-Info, Strasbourg
 date: "2026-12-03"
-inProgress: true
 members:
   [
     { slug: "damien-d" },
@@ -20,12 +36,22 @@ members:
   ]
 ---
 
-2024 devait être la dernière. Les rats sortent pourtant de la retraite pour la 20ème édition.
+2024 devait être la dernière. Les rats sortent pourtant de la retraite pour la 20ème édition de La Nuit de l'Info, une nuit de code entre étudiants, de 16 h 39 au lendemain 8 h.
 
 Cette année, il y a trois sujets :
 
-- **2026** : un musée des réussites de l'Humanité, de 2006 à 2046.
+- **2026**, le sujet imposé : un musée des réussites de l'Humanité, de 2006 à 2046, accessible au plus grand nombre.
 - **2018** : aider un explorateur en conditions extrêmes.
 - **2020** : suivre les sessions des surfeurs, avec Surfrider Foundation.
 
-**Le projet : encore secret.** Il sera dévoilé plus tard.
+**Le projet : Ratiscope.** Cette nuit, un Nuitudiant, un étudiant de cette nuit, a voyagé jusqu'au monde de 2046 et y a vu des inventions qui changent la vie. De retour en 2026, ses souvenirs de ce futur sont flous. Pour les montrer aux autres, il bâtit un musée.
+
+Pour retrouver un souvenir du futur, on relie deux réussites bien réelles, d'aujourd'hui, qui vont ensemble. Le souvenir revient et une nouvelle salle s'ouvre. À 4 souvenirs retrouvés, on inaugure son musée et on partage une invitation pour le faire visiter.
+
+- Une visite en 3D à la première personne, au doigt sur téléphone comme à la souris ou au clavier.
+- 33 réussites réelles, de 2006 à 2026, sourcées et vérifiées, et 46 souvenirs de 2027 à 2046, une fiction optimiste.
+- 79 sculptures, une par œuvre, modélisées en code avec three.js.
+- Un musée différent à chaque partie : le hall est tiré au hasard et les salles s'emboîtent selon le parcours.
+- Accessible : le carnet et le plan permettent de jouer sans viser en 3D, tout se joue au clavier, et le réglage « mouvement réduit » est respecté.
+- Aucune violation WCAG 2.1 AA mesurée par axe-core sur 38 états du jeu.
+- Un son d'ambiance généré dans le navigateur, et un site entièrement statique, sans serveur ni IA.
