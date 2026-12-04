@@ -117,7 +117,7 @@ export default function YearColumns({
                       {challenges.map((reward) => reward.title).join(", ")}
                     </p>
                   </div>
-                ) : (
+                ) : event.inProgress ? (
                   <div>
                     <p
                       aria-hidden
@@ -129,7 +129,7 @@ export default function YearColumns({
                       {t.inProgress}
                     </p>
                   </div>
-                )}
+                ) : null}
 
                 {national && challenges.length > 0 && (
                   <div className="flex flex-col gap-1">
