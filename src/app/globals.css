@@ -80,3 +80,26 @@
     animation: column-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 }
+
+/* The homepage columns widen under the pointer. Their text is laid out at the
+   resting width and a neighbouring card only gives up padding, so nothing
+   rewraps. A larger --widened takes more than the padding and cuts text off:
+   at 1.3, a 1280px window leaves under 4px beside the longest title. */
+.year-columns {
+  --widened: 1.3;
+}
+
+@media (min-width: 1280px) {
+  .year-columns {
+    container-type: inline-size;
+  }
+
+  .year-column {
+    --card-gaps: calc((var(--columns) - 1) * 0.5rem);
+    --card-rest: calc((100cqw - var(--card-gaps)) / var(--columns));
+  }
+
+  .year-column-text {
+    width: var(--card-rest);
+  }
+}

@@ -2,6 +2,7 @@ import { Locale, localePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { Event } from "@/models/event";
 import Link from "next/link";
+import { CSSProperties } from "react";
 
 const metals = ["text-[#ffce4a]", "text-[#dbe4f0]", "text-[#f09a5c]"];
 
@@ -36,7 +37,10 @@ export default function YearColumns({
   const columns = [...events].reverse();
 
   return (
-    <ol className="-mx-8 flex snap-x snap-mandatory scroll-px-8 gap-2 overflow-x-auto px-8 pb-2 xl:mx-0 xl:overflow-visible xl:px-0 xl:pb-0">
+    <ol
+      className="year-columns -mx-8 flex snap-x snap-mandatory scroll-px-8 gap-2 overflow-x-auto px-8 pb-2 xl:mx-0 xl:overflow-visible xl:px-0 xl:pb-0"
+      style={{ "--columns": columns.length } as CSSProperties}
+    >
       {columns.map((event, index) => {
         const rewards = event.rewards ?? [];
         // The national subject is the one every team gets; the rest are
@@ -49,7 +53,7 @@ export default function YearColumns({
         return (
           <li
             key={event.slug}
-            className="year-column group flex w-60 shrink-0 snap-start flex-col gap-3 transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none xl:w-auto xl:min-w-0 xl:shrink xl:grow xl:basis-0 xl:focus-within:grow-[1.8] xl:hover:grow-[1.8]"
+            className="year-column group flex w-60 shrink-0 snap-start flex-col gap-3 transition-[flex-grow] duration-500 ease-out motion-reduce:transition-none xl:w-auto xl:min-w-0 xl:shrink xl:grow xl:basis-0 xl:focus-within:grow-[var(--widened)] xl:hover:grow-[var(--widened)]"
             style={{ animationDelay: `${index * 110}ms` }}
           >
             <div aria-hidden className="flex items-center gap-3">
@@ -74,7 +78,7 @@ export default function YearColumns({
             >
               <span className="sr-only">{event.slug}</span>
 
-              <div className="flex flex-col gap-3 p-4">
+              <div className="year-column-text flex flex-col gap-3 p-4">
                 {national ? (
                   <div>
                     <p
@@ -169,7 +173,7 @@ export default function YearColumns({
                 )}
               </div>
 
-              <p className="px-4 pb-4 text-xl font-semibold leading-tight tracking-tight text-white">
+              <p className="year-column-text px-4 pb-4 text-xl font-semibold leading-tight tracking-tight text-white">
                 {event.projectName}
               </p>
             </Link>
