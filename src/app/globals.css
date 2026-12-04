@@ -134,8 +134,23 @@
     transition: width var(--hover-duration) var(--hover-ease) var(--hover-delay);
   }
 
-  .year-column:hover .year-column-mascot,
-  .year-column:focus-within .year-column-mascot {
+  .year-column:hover {
+    flex-grow: var(--widened);
+  }
+
+  .year-column:hover .year-column-mascot {
+    width: calc(var(--card-min) * var(--widened));
+  }
+
+  /* Keyboard focus counts only while the pointer is off the strip, so a single
+     card is ever widened. */
+  .year-columns:not(:hover) .year-column:has(:focus-visible) {
+    flex-grow: var(--widened);
+  }
+
+  .year-columns:not(:hover)
+    .year-column:has(:focus-visible)
+    .year-column-mascot {
     width: calc(var(--card-min) * var(--widened));
   }
 }

@@ -53,7 +53,7 @@ export default function YearColumns({
         return (
           <li
             key={event.slug}
-            className="year-column flex w-60 shrink-0 snap-start flex-col gap-3 xl:w-auto xl:min-w-0 xl:shrink xl:grow xl:basis-0 xl:focus-within:grow-[var(--widened)] xl:hover:grow-[var(--widened)]"
+            className="year-column flex w-60 shrink-0 snap-start flex-col gap-3 xl:w-auto xl:min-w-0 xl:shrink xl:grow xl:basis-0"
             style={{ animationDelay: `${index * 110}ms` }}
           >
             <div aria-hidden className="flex items-center gap-3">
