@@ -3,6 +3,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { Event } from "@/models/event";
 import Link from "next/link";
 import { CSSProperties } from "react";
+import MascotList from "./mascot-list";
 
 const metals = ["text-[#ffce4a]", "text-[#dbe4f0]", "text-[#f09a5c]"];
 
@@ -37,7 +38,7 @@ export default function YearColumns({
   const columns = [...events].reverse();
 
   return (
-    <ol
+    <MascotList
       className="year-columns -mx-8 flex snap-x snap-mandatory scroll-px-8 gap-2 overflow-x-auto px-8 pb-2 xl:mx-0 xl:overflow-visible xl:px-0 xl:pb-0"
       style={{ "--columns": columns.length } as CSSProperties}
     >
@@ -74,7 +75,12 @@ export default function YearColumns({
                   ? "border-2 border-dashed border-[#ffc861]/60"
                   : ""
               }`}
-              style={{ backgroundColor: event.color }}
+              style={
+                {
+                  backgroundColor: event.color,
+                  "--card-color": event.color,
+                } as CSSProperties
+              }
             >
               <span className="sr-only">{event.slug}</span>
 
@@ -162,24 +168,25 @@ export default function YearColumns({
                 )}
               </div>
 
-              <div className="relative min-h-0 flex-1">
+              {/* Each mascot stands on the name, whatever the text above takes. */}
+              <div className="year-column-room relative mb-2 min-h-0 flex-1">
                 {event.emblem && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={event.emblem}
                     alt=""
-                    className="year-column-mascot absolute inset-0 h-full w-full object-contain"
+                    className="year-column-mascot absolute inset-0 h-full w-full origin-bottom object-contain object-bottom"
                   />
                 )}
               </div>
 
-              <p className="year-column-text px-4 pb-4 text-xl font-semibold leading-tight tracking-tight text-white">
+              <p className="year-column-text year-column-name px-4 pb-4 text-xl font-semibold leading-tight tracking-tight text-white">
                 {event.projectName}
               </p>
             </Link>
           </li>
         );
       })}
-    </ol>
+    </MascotList>
   );
 }
