@@ -80,51 +80,50 @@ export default function EventPage({
         </section>
       )}
 
-      <section className="">
+      <section className="flex flex-col gap-4">
         <h3 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
           {t.ourProject}
         </h3>
-        <div className="flex max-xl:flex-col gap-8 xl:gap-16">
-          <div className="xl:w-2/3 gap-8 flex flex-col">
-            <div className="flex flex-col gap-4">
-              <Content mdx={mdx} />
+        {/* Screens span the width and the text keeps a reading measure, so
+            the balance holds whatever the length of an edition's text. */}
+        {article.projectImages?.length > 0 && (
+          <ImageSlider
+            images={article.projectImages}
+            title={t.ourProject}
+            labels={t.photoViewer}
+            color={article.color}
+          />
+        )}
+        <div className="max-w-prose gap-8 flex flex-col">
+          <div className="flex flex-col gap-4">
+            <Content mdx={mdx} />
 
-              <div className="flex gap-2 xl:gap-8 max-xl:flex-col">
-                {article.projectLink && (
-                  <Button style="flat" href={article.projectLink}>
-                    <LinkIcon size={20} />
-                    {prettifyUrl(article.projectLink)}
-                  </Button>
-                )}
-                {article.sourceLink && (
-                  <Button style="flat" href={article.sourceLink}>
-                    <Code2 size={20} />
-                    {prettifyUrl(article.sourceLink)}
-                  </Button>
-                )}
-              </div>
+            <div className="flex gap-2 xl:gap-8 max-xl:flex-col">
+              {article.projectLink && (
+                <Button style="flat" href={article.projectLink}>
+                  <LinkIcon size={20} />
+                  {prettifyUrl(article.projectLink)}
+                </Button>
+              )}
+              {article.sourceLink && (
+                <Button style="flat" href={article.sourceLink}>
+                  <Code2 size={20} />
+                  {prettifyUrl(article.sourceLink)}
+                </Button>
+              )}
             </div>
+          </div>
 
-            {article.technologies.length > 0 && (
-              <div>
-                <h4 className="text-lg font-semibold text-slate-800 dark:text-slate-200 tracking-tight">
-                  {t.technologies}
-                </h4>
-                <p className="text-slate-600 dark:text-slate-400">
-                  {article.technologies}
-                </p>
-              </div>
-            )}
-          </div>
-          <div className="flex flex-col xl:w-1/2">
-            {article.projectImages?.length > 0 && (
-              <ImageSlider
-                images={article.projectImages}
-                title={t.ourProject}
-                labels={t.photoViewer}
-              />
-            )}
-          </div>
+          {article.technologies.length > 0 && (
+            <div>
+              <h4 className="text-lg font-semibold text-slate-800 dark:text-slate-200 tracking-tight">
+                {t.technologies}
+              </h4>
+              <p className="text-slate-600 dark:text-slate-400">
+                {article.technologies}
+              </p>
+            </div>
+          )}
         </div>
       </section>
 

@@ -26,6 +26,51 @@
   }
 }
 
+/* A project screen dims into the edition's colour, and shrinks a little, as it
+   leaves the strip's snap point: its own passage across the strip drives it.
+   Each effect plays forwards as the screen enters and backwards as it exits.
+   Plain from/to keyframes: the minifier rewrites `entry 100%` into invalid CSS. */
+@keyframes project-screen-dim {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes project-screen-scale {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .project-screen {
+    view-timeline: --project-screen inline;
+  }
+
+  /* The exit play comes last, so it wins once the screen starts leaving. */
+  .project-screen-dim {
+    animation: project-screen-dim linear both,
+      project-screen-dim linear reverse forwards;
+    animation-timeline: --project-screen, --project-screen;
+    animation-range: entry, exit;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-screen-frame {
+      animation: project-screen-scale linear both,
+        project-screen-scale linear reverse forwards;
+      animation-timeline: --project-screen, --project-screen;
+      animation-range: entry, exit;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .tagline-crown {
     animation: crown-drop 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.2s backwards;
