@@ -19,6 +19,8 @@ export default React.forwardRef(function GalleryImage(
       className="after:content group relative block w-full cursor-zoom-in after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:shadow-highlight mb-4"
       href={src}
       shallow
+      // A photo is a file, not a page: the router has nothing to prefetch.
+      prefetch={false}
       onClick={(event) => {
         // A modified click keeps the browser's own behaviour, such as a new tab.
         if (event.metaKey || event.ctrlKey || event.shiftKey) return;
