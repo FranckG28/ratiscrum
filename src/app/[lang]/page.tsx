@@ -1,3 +1,4 @@
+import Tagline from "@/components/tagline";
 import TimelineEntry from "@/components/timeline-entry";
 import YearColumns from "@/components/year-columns";
 import { isLocale } from "@/i18n/config";
@@ -33,7 +34,7 @@ export default async function Page({ params }: { params: { lang: string } }) {
       <section className="flex flex-col gap-6">
         <header className="flex flex-col gap-2">
           <h1 className="text-balance text-5xl font-bold tracking-tighter text-white xl:text-7xl 2xl:text-8xl">
-            {t.tagline}
+            <Tagline parts={t.tagline} />
           </h1>
           <p className="max-w-3xl text-lg text-slate-300">
             {t.about} {t.rules}

@@ -14,7 +14,23 @@
   }
 }
 
+/* The crown lands on the headline once the columns are up. */
+@keyframes crown-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5em) rotate(-30deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .tagline-crown {
+    animation: crown-drop 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.2s backwards;
+  }
+
   .year-column {
     animation: column-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
