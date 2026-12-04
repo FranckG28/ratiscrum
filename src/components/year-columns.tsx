@@ -68,8 +68,10 @@ export default function YearColumns({
               />
             </div>
 
+            {/* Dragging would leave the card pressed: the drop swallows the release. */}
             <Link
               href={localePath(locale, event.slug)}
+              draggable={false}
               className={`year-column-card relative flex h-[clamp(26rem,calc(100vh-19.5rem),40rem)] flex-col overflow-hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                 event.inProgress
                   ? "border-2 border-dashed border-[#ffc861]/60"
@@ -175,6 +177,7 @@ export default function YearColumns({
                   <img
                     src={event.emblem}
                     alt=""
+                    draggable={false}
                     className="year-column-mascot absolute inset-0 h-full w-full origin-bottom object-contain object-bottom"
                   />
                 )}
