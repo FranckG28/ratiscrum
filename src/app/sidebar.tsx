@@ -33,7 +33,14 @@ export default function Sidebar({
 
   const menuButton = useRef<HTMLButtonElement>(null);
 
-  useOnClickOutside(ref, setFalse);
+  const nav = useRef<HTMLElement>(null);
+
+  // A press inside the menu is not outside it: closing on mousedown would
+  // hide the link before its click lands. The nav's onClick closes the menu
+  // once a link is followed.
+  useOnClickOutside(ref, (event) => {
+    if (!nav.current?.contains(event.target as Node)) setFalse();
+  });
 
   useEventListener("keydown", (event) => {
     if (!value || event.key !== "Escape") return;
@@ -77,6 +84,7 @@ export default function Sidebar({
           leave the tab order and the accessibility tree. */}
       <nav
         id="sidebar-nav"
+        ref={nav}
         // Following one of its links, by keyboard or pointer, closes the
         // menu so the new page is not left under it.
         onClick={(event) => {
