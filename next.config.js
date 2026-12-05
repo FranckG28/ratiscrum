@@ -1,8 +1,5 @@
-const withMDX = require('@next/mdx')()
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
     // MDXRemote only prerenders when its package is compiled with the app.
     transpilePackages: ['next-mdx-remote'],
     async rewrites() {
@@ -20,4 +17,4 @@ const nextConfig = {
     },
 }
 
-module.exports = withMDX(nextConfig)
+module.exports = nextConfig
