@@ -37,14 +37,15 @@ export default function MemberComponent({
       </p>
       <div className="flex gap-3">
         {links?.map(({ name, icon, url }) => (
-          // The padding gives a 40px target; the negative margin keeps the
-          // icons where they would be without it.
+          // The padding gives a 32×40px target; the negative margin keeps the
+          // icons where they would be without it. Sideways it takes half the
+          // gap, so neighbouring targets meet without overlapping.
           <Link
             key={name}
             aria-label={name}
             href={url}
             target="_blank"
-            className="group -m-2.5 p-2.5"
+            className="group -mx-1.5 -my-2.5 px-1.5 py-2.5"
           >
             {memberIcons[icon]}
           </Link>
