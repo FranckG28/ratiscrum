@@ -80,3 +80,135 @@
     animation: column-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 }
+
+/* Each homepage card is its project's colour, lighter towards the foot where
+   the mascot stands. The flat background colour is the fallback. */
+.year-column-card {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 35%,
+    oklch(from var(--card-color) calc(l + 0.12) calc(c * 1.2) h)
+  );
+}
+
+/* The homepage columns widen under the pointer. Their text is laid out at the
+   resting width and a neighbouring card only gives up padding, so nothing
+   rewraps. A larger --widened takes more than the padding and cuts text off:
+   at 1.3, a 1280px window leaves under 4px beside the longest title. */
+.year-columns {
+  --widened: 1.3;
+  --hover-duration: 300ms;
+  --hover-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --hover-delay: 80ms;
+}
+
+.year-column-card {
+  transition: box-shadow 150ms ease, opacity 150ms ease,
+    transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Mascots share one height, the least room any card leaves one (MascotList). */
+.year-column-mascot {
+  top: auto;
+  height: min(100%, var(--mascot-room, 100%));
+  transition: transform var(--hover-duration) var(--hover-ease) var(--hover-delay);
+}
+
+@media (min-width: 1280px) {
+  .year-columns {
+    container-type: inline-size;
+  }
+
+  .year-column {
+    --card-gaps: calc((var(--columns) - 1) * 0.5rem);
+    --card-rest: calc((100cqw - var(--card-gaps)) / var(--columns));
+    /* The narrowest a card gets: beside the widened one. */
+    --card-min: calc(
+      (100cqw - var(--card-gaps)) / (var(--columns) - 1 + var(--widened))
+    );
+    position: relative;
+    isolation: isolate;
+    transition: flex-grow var(--hover-duration) var(--hover-ease) var(--hover-delay);
+  }
+
+  /* Each column's hover area reaches halfway across the gaps beside it. */
+  .year-column::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -0.25rem;
+  }
+
+  .year-column-text {
+    width: var(--card-rest);
+  }
+
+  /* Long names stay on one line, so every mascot ends at the same height. */
+  .year-column-name {
+    font-size: min(1.25rem, 1.84cqw);
+  }
+
+  /* The mascot has its own width, so only the widened card's one changes. */
+  .year-column-mascot {
+    left: 50%;
+    width: var(--card-min);
+    max-width: none;
+    transform: translateX(-50%);
+    transition: width var(--hover-duration) var(--hover-ease) var(--hover-delay);
+  }
+}
+
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .year-column:hover {
+    flex-grow: var(--widened);
+  }
+
+  .year-column:hover .year-column-mascot {
+    width: calc(var(--card-min) * var(--widened));
+    height: min(100%, calc(var(--mascot-room, 100%) * var(--widened)));
+  }
+}
+
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  /* Keyboard focus counts only while the pointer is off the strip, so a single
+     card is ever widened. */
+  .year-columns:not(:hover) .year-column:has(:focus-visible) {
+    flex-grow: var(--widened);
+  }
+
+  .year-columns:not(:hover)
+    .year-column:has(:focus-visible)
+    .year-column-mascot {
+    width: calc(var(--card-min) * var(--widened));
+    height: min(100%, calc(var(--mascot-room, 100%) * var(--widened)));
+  }
+
+  .year-column-mascot {
+    transition-property: width, height;
+  }
+}
+
+@media (max-width: 1279.98px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .year-column:hover .year-column-mascot {
+    transform: scale(1.05);
+  }
+}
+
+/* With reduced motion nothing moves: the pointed card gets a ring instead. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .year-column:hover .year-column-card {
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .year-column-card:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-column-card:active {
+    opacity: 0.85;
+  }
+}
