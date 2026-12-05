@@ -1,5 +1,3 @@
-"use server";
-
 import EventPage from "./EventPage";
 import { getAllSlugs } from "../../actions/getAllSlugs";
 import getEvent from "../../actions/getEvent";

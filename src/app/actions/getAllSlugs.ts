@@ -1,5 +1,3 @@
-"use server";
-
 import { eventsPath } from "../config";
 import { getFileList } from "./files";
 

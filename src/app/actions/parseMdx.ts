@@ -1,5 +1,3 @@
-"use server";
-
 import { promises as fs } from 'fs';
 import { serialize } from "next-mdx-remote/serialize";
 import { fileExists } from "./files";
