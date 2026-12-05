@@ -47,7 +47,7 @@ export default function Sidebar({
     <>
       <div
         ref={ref}
-        className={`z-50 fixed w-full flex items-center lg:-translate-y-full transition-all duration-500 ease-in-out 
+        className={`z-50 fixed w-full flex items-center lg:-translate-y-full lg:invisible transition-all duration-500 ease-in-out 
       ${
         scrolled
           ? "bg-slate-200/60 dark:bg-slate-900/60 backdrop-blur-md border-b border-slate-300 dark:border-slate-700 shadow-xl"
@@ -77,6 +77,11 @@ export default function Sidebar({
           leave the tab order and the accessibility tree. */}
       <nav
         id="sidebar-nav"
+        // Following one of its links, by keyboard or pointer, closes the
+        // menu so the new page is not left under it.
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest("a")) setFalse();
+        }}
         className={`
         bg-slate-200 dark:bg-slate-800 
         max-lg:bg-slate-200/90 max-lg:dark:bg-slate-800/90 max-lg:backdrop-blur-lg
