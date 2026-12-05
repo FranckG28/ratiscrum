@@ -13,11 +13,15 @@ export default function Button({
   href,
   className,
 }: ButtonProps) {
+  // Only a link to another site opens a new tab.
+  const external = /^https?:\/\//.test(href);
+
   return (
     <Link
       href={href}
-      target="_blank"
-      className={`transition-all rounded-lg flex gap-2 items-center font-medium active:scale-95 ${buttonStyle[style]} ${className}`}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noreferrer" : undefined}
+      className={`transition-all rounded-lg flex gap-2 items-center font-medium active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 ${buttonStyle[style]} ${className}`}
     >
       {children}
     </Link>
