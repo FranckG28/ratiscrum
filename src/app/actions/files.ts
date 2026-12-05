@@ -51,7 +51,7 @@ export async function imagesInFolder(folderPath: string): Promise<string[]> {
 
     const dirContent = await fs.readdir(path.join(process.cwd(), folderPath));
 
-    dirContent.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    dirContent.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, ignorePunctuation: true }));
 
     for (const file of dirContent) {
         const fileExtension = path.extname(file);
