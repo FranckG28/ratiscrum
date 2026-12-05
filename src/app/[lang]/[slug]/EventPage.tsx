@@ -26,7 +26,9 @@ export default function EventPage({
 
   return (
     <div className="flex flex-col gap-6">
-      {article.videoId && <YouTube videoId={article.videoId} />}
+      {article.videoId && (
+        <YouTube videoId={article.videoId} title={t.video} />
+      )}
 
       <section className="flex max-xl:flex-col lg:justify-between my-1 gap-2">
         <div className="max-lg:flex max-lg:flex-col max-lg:gap-3">

@@ -24,6 +24,8 @@ export type LightboxLabels = {
   close: string;
   previous: string;
   next: string;
+  // Followed by the photo's number.
+  photo: string;
 };
 
 type ViewerProps = {
@@ -354,7 +356,7 @@ function Viewer({
                 >
                   <Image
                     src={images[wrap(p)]}
-                    alt={`Photo ${wrap(p) + 1}`}
+                    alt={`${labels.photo} ${wrap(p) + 1}`}
                     fill
                     sizes="100vw"
                     loading="eager"
@@ -400,7 +402,7 @@ function Viewer({
               <button
                 key={src}
                 onClick={() => jump(i - index)}
-                aria-label={`Photo ${i + 1}`}
+                aria-label={`${labels.photo} ${i + 1}`}
                 aria-current={i === index}
                 className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-md transition ${
                   i === index

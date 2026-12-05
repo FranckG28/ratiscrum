@@ -100,7 +100,7 @@ export default function ImageSlider({
             <span className="project-screen-frame absolute inset-0 block">
               <Image
                 src={src}
-                alt={`Photo ${i + 1}`}
+                alt={`${labels.photo} ${i + 1}`}
                 fill
                 sizes="(max-width: 1024px) 85vw, 704px"
                 draggable={false}
