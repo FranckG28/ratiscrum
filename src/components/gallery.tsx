@@ -22,7 +22,7 @@ export default function Gallery({
           <GalleryImage
             key={index}
             src={photo}
-            alt={`Photo ${index + 1}`}
+            alt={`${labels.photo} ${index + 1}`}
             onOpen={() => setOpen(index)}
           />
         ))}

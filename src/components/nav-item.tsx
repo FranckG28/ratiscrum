@@ -5,7 +5,7 @@ export default function NavItemComponent(props: NavItem) {
   return (
     <Link
       href={props.url}
-      className={`relative flex flex-col px-5 py-4 gap-1 rounded-lg text-start active:scale-95 transition-all ${props.isActive
+      className={`relative flex flex-col px-5 py-4 gap-1 rounded-lg text-start active:scale-95 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 ${props.isActive
         ? "dark:bg-slate-700 bg-slate-100 shadow-xl shadow-white/20 dark:shadow-slate-500/10"
         : "hover:bg-slate-500/5 dark:hover:bg-slate-400/5"
         }`}

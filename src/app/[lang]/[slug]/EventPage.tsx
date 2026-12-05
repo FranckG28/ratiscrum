@@ -26,7 +26,9 @@ export default function EventPage({
 
   return (
     <div className="flex flex-col gap-6">
-      {article.videoId && <YouTube videoId={article.videoId} />}
+      {article.videoId && (
+        <YouTube videoId={article.videoId} title={t.video} />
+      )}
 
       <section className="flex max-xl:flex-col lg:justify-between my-1 gap-2">
         <div className="max-lg:flex max-lg:flex-col max-lg:gap-3">
@@ -81,9 +83,9 @@ export default function EventPage({
       )}
 
       <section className="flex flex-col gap-4">
-        <h3 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
+        <h2 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
           {t.ourProject}
-        </h3>
+        </h2>
         {/* Screens span the width and the text keeps a reading measure, so
             the balance holds whatever the length of an edition's text. */}
         {article.projectImages?.length > 0 && (
@@ -116,9 +118,9 @@ export default function EventPage({
 
           {article.technologies.length > 0 && (
             <div>
-              <h4 className="text-lg font-semibold text-slate-800 dark:text-slate-200 tracking-tight">
+              <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-200 tracking-tight">
                 {t.technologies}
-              </h4>
+              </h3>
               <p className="text-slate-600 dark:text-slate-400">
                 {article.technologies}
               </p>
@@ -129,9 +131,9 @@ export default function EventPage({
 
       {article.members?.length > 0 && (
         <section>
-          <h3 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
+          <h2 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
             {t.team}
-          </h3>
+          </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 gap-y-4 my-4">
             {article.members.map((member, index) => (
               <MemberComponent key={index} {...member} />
@@ -142,9 +144,9 @@ export default function EventPage({
 
       {article.galleryImages?.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h3 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
+          <h2 className="text-xl text-slate-800 dark:text-slate-100 font-semibold py-2 tracking-tight">
             {t.gallery}
-          </h3>
+          </h2>
           <Gallery
             images={article.galleryImages}
             title={t.gallery}

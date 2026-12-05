@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Member } from "@/models/member";
 
-const iconClass = "text-slate-500 hover:text-slate-300 transition w-5 h-5";
+const iconClass =
+  "text-slate-500 group-hover:text-slate-300 transition w-5 h-5";
 
 const memberIcons: { [icon: string]: React.ReactNode } = {
   linkedin: <Linkedin className={iconClass} />,
@@ -36,7 +37,16 @@ export default function MemberComponent({
       </p>
       <div className="flex gap-3">
         {links?.map(({ name, icon, url }) => (
-          <Link key={name} aria-label={name} href={url} target="_blank">
+          // The padding gives a 32×40px target; the negative margin keeps the
+          // icons where they would be without it. Sideways it takes half the
+          // gap, so neighbouring targets meet without overlapping.
+          <Link
+            key={name}
+            aria-label={name}
+            href={url}
+            target="_blank"
+            className="group -mx-1.5 -my-2.5 px-1.5 py-2.5"
+          >
             {memberIcons[icon]}
           </Link>
         ))}

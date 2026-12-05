@@ -1,12 +1,10 @@
-"use server";
-
 import EventPage from "./EventPage";
 import { getAllSlugs } from "../../actions/getAllSlugs";
 import getEvent from "../../actions/getEvent";
 import { Metadata, ResolvingMetadata } from "next";
-import { defaultOg } from "../../config";
+import { assetsPath } from "../../config";
 import { appName, appUrl } from "../../manifest";
-import { fileExists } from "../../actions/files";
+import { lookForImage } from "../../actions/files";
 import { notFound } from "next/navigation";
 import { isLocale, localePath, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -42,29 +40,19 @@ export async function generateMetadata(
 
   const { event } = await getEvent(slug, lang);
 
-  let ogImagePath = `/events/${slug}/og.png`;
-
-  if (await fileExists(`./public${ogImagePath}`)) {
-    ogImagePath = defaultOg;
-  }
+  const ogExtension = await lookForImage(`${assetsPath}events/${slug}/og`);
 
   const previousMetadata = await parent;
-  const previousImages = previousMetadata.openGraph?.images || [];
+  const images = ogExtension
+    ? [{ url: `/events/${slug}/og${ogExtension}`, width: 800, height: 600 }]
+    : previousMetadata.openGraph?.images || [];
 
   const title = `${event.name} - ${appName}`;
 
   return {
-    ...previousImages,
     title,
     description: event.excerpt,
-    keywords: [
-      appName,
-      ...event.name.split(" "),
-      ...event.excerpt.split(" "),
-      ...event.technologies.replace(", ", " ").split(" "),
-      ...event.location.replace(", ", " ").split(" "),
-      ...(event.tags ?? []),
-    ],
+    keywords: [appName, event.projectName, ...(event.tags ?? [])],
     alternates: {
       canonical: localePath(lang, slug),
       languages: Object.fromEntries(
@@ -79,7 +67,7 @@ export async function generateMetadata(
       description: event.excerpt,
       url: `${appUrl}${localePath(lang, slug)}`,
       siteName: appName,
-      images: previousImages,
+      images,
       locale: getDictionary(lang).ogLocale,
       type: "article",
     },

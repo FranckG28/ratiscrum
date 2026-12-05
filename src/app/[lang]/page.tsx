@@ -1,13 +1,33 @@
 import Tagline from "@/components/tagline";
 import TimelineEntry from "@/components/timeline-entry";
 import YearColumns from "@/components/year-columns";
-import { isLocale } from "@/i18n/config";
+import { isLocale, localePath, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { Event } from "@/models/event";
+import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { imagesInFolder } from "../actions/files";
 import getSortedEventPreviews from "../actions/getSortedEventPreviews";
 import { assetsPath } from "../config";
+
+export function generateMetadata({
+  params,
+}: {
+  params: { lang: string };
+}): Metadata {
+  if (!isLocale(params.lang)) {
+    return {};
+  }
+
+  return {
+    alternates: {
+      canonical: localePath(params.lang),
+      languages: Object.fromEntries(
+        locales.map((item) => [item, localePath(item)])
+      ),
+    },
+  };
+}
 
 export default async function Page({ params }: { params: { lang: string } }) {
   if (!isLocale(params.lang)) {

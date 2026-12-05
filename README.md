@@ -33,14 +33,14 @@ Take at look at the existing events to see how to write it.
 
 To add **images** to an event, simple put images files into `public/events/<slug>/project/` & `public/events/<slug>/gallery/`.
 
-Supported images types are `.jpg`, `.jpeg` and `.png`.
+Supported images types are `.jpg`, `.jpeg`, `.png` and `.webp`.
 
 Make sure to upload well compressed image (<5MB). Our deployement platform (Vercel) has a limit for the whole project.
 You can compress medias efficiently with [Squoosh](https://squoosh.app/).
 
 #### Metadata
 
-The metadatas are generated automatically from the event content. However, you can set your own OG image (800x600px) by adding a `og.jpg` file in `public/events/<slug>/`.
+The metadatas are generated automatically from the event content. However, you can set your own OG image (800x600px) by adding an `og` file (`.jpg`, `.jpeg`, `.png` or `.webp`) in `public/events/<slug>/`.
 
 
 ### Translations
@@ -57,4 +57,4 @@ Members are located in `content/members`. Each member has his own .mdx file.
 To reference a member in an event, use his mdx file name (without the extension). 
 The slug of a member is its filename.
 
-The avatar of the member should be located in `public/members/<slug>.jpg`.
+The avatar of the member should be located in `public/members/<slug>` with a `.jpg`, `.jpeg`, `.png` or `.webp` extension.

@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The site is always dark: scrollbars and native controls follow it. */
+:root {
+  color-scheme: dark;
+}
+
 /* The homepage columns rise one after the other, oldest first. */
 @keyframes column-rise {
   from {

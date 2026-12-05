@@ -1,5 +1,3 @@
-"use server";
-
 import * as path from 'path';
 import { promises as fs } from 'fs';
 import { imageExtensions } from '../config';
@@ -52,6 +50,8 @@ export async function imagesInFolder(folderPath: string): Promise<string[]> {
     }
 
     const dirContent = await fs.readdir(path.join(process.cwd(), folderPath));
+
+    dirContent.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, ignorePunctuation: true }));
 
     for (const file of dirContent) {
         const fileExtension = path.extname(file);

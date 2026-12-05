@@ -50,15 +50,14 @@ export function generateMetadata({
       type: "website",
     },
     icons: {
-      icon: `/favicon-512.png`,
-      shortcut: `/favicon192.png`,
-      apple: `/favicon-512.png`,
+      icon: `/favicon-192.png`,
+      shortcut: `/favicon-192.png`,
+      apple: `/favicon-192.png`,
       other: {
         rel: "apple-touch-icon-precomposed",
-        url: `/favicon-512.png`,
+        url: `/favicon-192.png`,
       },
     },
-    manifest: "manifest.json",
   };
 }
 

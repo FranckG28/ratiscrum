@@ -8,6 +8,7 @@ import { Menu } from "lucide-react";
 import useScroll from "@/hooks/use-scroll";
 import RatiscrumLogo from "../components/ratiscrum-logo";
 import { useOnClickOutside } from "@/hooks/use-on-click-outside";
+import { useEventListener } from "@/hooks/use-event-handler";
 import { useBoolean } from "@/hooks/use-boolean";
 import { EventPreview } from "@/models/event-preview";
 import { capitalize, displayDate } from "./utils";
@@ -30,7 +31,22 @@ export default function Sidebar({
 
   const ref = useRef(null);
 
-  useOnClickOutside(ref, setFalse);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  const nav = useRef<HTMLElement>(null);
+
+  // A press inside the menu is not outside it: closing on mousedown would
+  // hide the link before its click lands. The nav's onClick closes the menu
+  // once a link is followed.
+  useOnClickOutside(ref, (event) => {
+    if (!nav.current?.contains(event.target as Node)) setFalse();
+  });
+
+  useEventListener("keydown", (event) => {
+    if (!value || event.key !== "Escape") return;
+    setFalse();
+    menuButton.current?.focus();
+  });
 
   const scrolled = useScroll(50);
 
@@ -38,7 +54,7 @@ export default function Sidebar({
     <>
       <div
         ref={ref}
-        className={`z-50 fixed w-full flex items-center lg:-translate-y-full transition-all duration-500 ease-in-out 
+        className={`z-50 fixed w-full flex items-center lg:-translate-y-full lg:invisible transition-all duration-500 ease-in-out 
       ${
         scrolled
           ? "bg-slate-200/60 dark:bg-slate-900/60 backdrop-blur-md border-b border-slate-300 dark:border-slate-700 shadow-xl"
@@ -47,6 +63,10 @@ export default function Sidebar({
       `}
       >
         <button
+          ref={menuButton}
+          aria-label={t.menu}
+          aria-expanded={value}
+          aria-controls="sidebar-nav"
           className="group p-4 hover:bg-slate-300 hover:dark:bg-white/20 transition-all rounded-br-xl"
           onClick={toggle}
         >
@@ -60,19 +80,29 @@ export default function Sidebar({
         </div>
       </div>
 
+      {/* Below lg the closed menu is hidden once it has slid out, so its links
+          leave the tab order and the accessibility tree. */}
       <nav
+        id="sidebar-nav"
+        ref={nav}
+        // Following one of its links, by keyboard or pointer, closes the
+        // menu so the new page is not left under it.
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest("a")) setFalse();
+        }}
         className={`
         bg-slate-200 dark:bg-slate-800 
         max-lg:bg-slate-200/90 max-lg:dark:bg-slate-800/90 max-lg:backdrop-blur-lg
         border-r dark:border-slate-700 border-slate-300 
-        shadow-lg transition duration-300 z-40
+        shadow-lg transition-[color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,visibility] duration-300 motion-reduce:transition-none z-40
         w-72 max-lg:h-full max-lg:fixed 
         max-lg:pt-14
-        ${value ? "" : "max-lg:-translate-x-full"}
+        ${value ? "" : "max-lg:-translate-x-full max-lg:invisible"}
       `}
       >
         <div className="flex items-center justify-between flex-col">
-          <div className="fixed flex flex-col gap-3 p-5 w-72">
+          {/* Scrolls when the editions do not fit the window's height. */}
+          <div className="fixed top-0 max-lg:top-14 bottom-0 flex flex-col gap-3 p-5 w-72 overflow-y-auto overscroll-y-contain [scrollbar-color:theme(colors.slate.600)_transparent] [scrollbar-width:thin]">
             <div className="flex items-center justify-between max-lg:hidden">
               <Link className="w-48" href={localePath(locale)}>
                 <RatiscrumLogo />

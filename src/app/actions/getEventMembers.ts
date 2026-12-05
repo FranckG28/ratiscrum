@@ -1,12 +1,12 @@
 import { Member } from "@/models/member";
 import getMember from "./getMember";
 
-export default function getEventMembers(members: {
+export default function getEventMembers(members?: {
     slug: string;
     role?: string;
 }[]): Promise<Member[]> {
 
-    if (members?.length === 0) {
+    if (!members?.length) {
         return Promise.resolve([]);
     }
 
